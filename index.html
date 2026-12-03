@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AX実務サポート｜小さな会社のためのAI業務サポート（月額固定・非同期）</title>
+<meta name="description" content="定型業務のアウトプット納品と、月1件の業務改善を月額固定で。小さな会社のためのAI実務サポート。契約期間の縛りなし、非同期・リモート完結。">
+<style>
+  :root{
+    --ink:#1f2937; --muted:#5b6472; --line:#e5e7eb;
+    --accent:#2563eb; --accent-soft:#eff6ff;
+    --gold:#b45309; --gold-soft:#fffbeb;
+    --bg:#ffffff; --bg-soft:#f8fafc;
+    --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+       color:var(--ink); background:var(--bg); line-height:1.8; font-size:16px;}
+  .wrap{max-width:960px; margin:0 auto; padding:0 20px;}
+  header.hero{background:linear-gradient(180deg,var(--accent-soft),#fff); padding:72px 0 56px; text-align:center;}
+  .hero .badge{display:inline-block; background:#fff; border:1px solid var(--line); color:var(--accent);
+    border-radius:999px; padding:4px 14px; font-size:13px; font-weight:600; margin-bottom:20px;}
+  .hero h1{font-size:34px; line-height:1.45; letter-spacing:.02em; margin-bottom:18px;}
+  .hero p.lead{color:var(--muted); max-width:640px; margin:0 auto 28px;}
+  .cta{display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700;
+    padding:14px 34px; border-radius:999px; font-size:16px;}
+  .cta.sub{background:#fff; color:var(--accent); border:1px solid var(--accent); margin-left:10px;}
+  .hero .note{margin-top:16px; font-size:13px; color:var(--muted);}
+  section{padding:56px 0;}
+  section.alt{background:var(--bg-soft);}
+  h2{font-size:24px; text-align:center; margin-bottom:8px;}
+  .sec-lead{text-align:center; color:var(--muted); margin-bottom:36px; font-size:15px;}
+  .pains{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+  .pain{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:20px;}
+  .pain h3{font-size:16px; margin-bottom:6px;}
+  .pain p{font-size:14px; color:var(--muted);}
+  .features{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px;}
+  .feature{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:22px 20px;}
+  .feature .num{color:var(--accent); font-weight:800; font-size:13px; letter-spacing:.1em;}
+  .feature h3{font-size:17px; margin:6px 0;}
+  .feature p{font-size:14px; color:var(--muted);}
+  .plans{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; align-items:stretch;}
+  .plan{background:#fff; border:1px solid var(--line); border-radius:18px; padding:30px 28px; display:flex; flex-direction:column;}
+  .plan.recommend{border:2px solid var(--accent); position:relative;}
+  .plan .tag{position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--accent); color:#fff;
+    font-size:12px; font-weight:700; padding:3px 14px; border-radius:999px;}
+  .plan h3{font-size:19px; margin-bottom:4px;}
+  .plan .price{font-size:32px; font-weight:800; margin:8px 0 2px;}
+  .plan .price small{font-size:14px; font-weight:600; color:var(--muted);}
+  .plan .who{font-size:14px; color:var(--muted); margin-bottom:18px;}
+  .plan ul{list-style:none; margin-bottom:22px;}
+  .plan li{padding:7px 0 7px 26px; position:relative; font-size:15px; border-bottom:1px dashed var(--line);}
+  .plan li:last-child{border-bottom:none;}
+  .plan li::before{content:"✓"; position:absolute; left:2px; color:var(--accent); font-weight:800;}
+  .plan .cta{margin-top:auto; text-align:center;}
+  .plan-note{text-align:center; color:var(--muted); font-size:14px; margin-top:20px;}
+  table.excl{width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  table.excl th, table.excl td{padding:12px 16px; font-size:15px; text-align:left; border-bottom:1px solid var(--line);}
+  table.excl tr:last-child th, table.excl tr:last-child td{border-bottom:none;}
+  table.excl th{width:32%; background:var(--bg-soft); font-weight:700;}
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px;}
+  .step{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:20px;}
+  .step .n{display:inline-block; background:var(--accent-soft); color:var(--accent); font-weight:800;
+    border-radius:999px; width:28px; height:28px; line-height:28px; text-align:center; margin-bottom:8px;}
+  .step h3{font-size:16px; margin-bottom:6px;}
+  .step p{font-size:14px; color:var(--muted);}
+  .faq{max-width:760px; margin:0 auto;}
+  .faq details{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px 20px; margin-bottom:12px;}
+  .faq summary{font-weight:700; cursor:pointer; font-size:15px;}
+  .faq p{font-size:14px; color:var(--muted); margin-top:8px;}
+  .profile{max-width:760px; margin:0 auto; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:26px;}
+  .profile p{font-size:15px; color:var(--muted);}
+  .profile p strong{color:var(--ink);}
+  footer{background:var(--bg-soft); padding:36px 0; text-align:center; color:var(--muted); font-size:13px;}
+  .final-cta{text-align:center;}
+  @media (max-width:640px){
+    .hero h1{font-size:26px;}
+    .cta.sub{margin-left:0; margin-top:10px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">小さな会社のための、AI実務サポート</span>
+    <h1>「AIを使いたいけれど、<br>手を動かす時間も人もない」へ。</h1>
+    <p class="lead">定型業務のアウトプット納品と、月に1件ずつの業務改善を、月額固定・非同期（チャットとドキュメント）でお届けします。コンサルほど高くなく、AIツール任せでもない、「実際に手を動かす」サポートです。</p>
+    <a class="cta" href="#contact">無料で相談する</a>
+    <a class="cta sub" href="#plans">料金プランを見る</a>
+    <p class="note">契約期間の縛りなし／解約はいつでも可（1ヶ月前のお申し出）／対面・定例会議なし</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>こんなお困りごと、ありませんか</h2>
+    <p class="sec-lead">従業員が少ない会社ほど、事務と発信が経営者の夜の仕事になりがちです。</p>
+    <div class="pains">
+      <div class="pain"><h3>集計・資料づくりが夜間作業に</h3><p>見積・請求の集計、月次の数字まとめが、営業時間の外に溢れている。</p></div>
+      <div class="pain"><h3>SNS・Googleマップが止まっている</h3><p>大事なのは分かるが、投稿の文案を考える時間が取れない。</p></div>
+      <div class="pain"><h3>問い合わせ・レビュー返信が後回し</h3><p>返信の下書きだけでも用意されていれば、確認して送るだけになるのに。</p></div>
+      <div class="pain"><h3>AIに興味はあるが、使いこなせていない</h3><p>ツールを契約したものの、自社の業務への当てはめ方が分からない。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>サービスの中身</h2>
+    <p class="sec-lead">毎月、価値が新しく生まれる4つの仕組みでお届けします。</p>
+    <div class="features">
+      <div class="feature"><div class="num">01</div><h3>定常アウトプット</h3><p>週次集計レポート、SNS・Googleマップ投稿の下書き、問い合わせ・レビュー返信の下書きなど、毎週・毎月必ず要るものを納品します。すべて人が最終チェックしてからお渡しします。</p></div>
+      <div class="feature"><div class="num">02</div><h3>改善チケット</h3><p>小さな自動化や「業務の型」づくりを、月に決まった件数ずつ追加します。未使用分は翌月まで繰り越せます。</p></div>
+      <div class="feature"><div class="num">03</div><h3>チャット相談</h3><p>業務で詰まったときに聞ける窓口です。一次受けはAIが即答し、個別の判断が要るものは担当がまとめてお答えします。</p></div>
+      <div class="feature"><div class="num">04</div><h3>型・プロンプトの保守</h3><p>AIツールの画面や仕様が変わったら、作った型を追従させます。作って終わりにしません。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <h2>料金プラン</h2>
+    <p class="sec-lead">初月はどちらのプランも、業務の棚卸し＋最初の型づくり＋定常業務の設計を含みます。2ヶ月目から運用フェーズです。</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>ライト</h3>
+        <div class="price">¥50,000<small>／月（税別）</small></div>
+        <p class="who">店舗・従業員10名未満の事業者さまに</p>
+        <ul>
+          <li>週次集計レポート</li>
+          <li>SNS・Googleマップ投稿の下書き 月8本まで</li>
+          <li>問い合わせ・レビュー返信の下書き 月20件まで</li>
+          <li>改善チケット 月1件（翌月まで繰越可）</li>
+          <li>チャット相談（一次受けAI＋担当のまとめ返信）</li>
+          <li>型・プロンプトの保守</li>
+          <li>月次レポート（削減できた作業時間の見える化）</li>
+        </ul>
+        <a class="cta" href="#contact">このプランで相談する</a>
+      </div>
+      <div class="plan recommend">
+        <span class="tag">おすすめ</span>
+        <h3>スタンダード</h3>
+        <div class="price">¥100,000<small>／月（税別）</small></div>
+        <p class="who">従業員10〜50名規模、業務量が多い事業者さまに</p>
+        <ul>
+          <li>ライトプランの全内容</li>
+          <li>SNS・Googleマップ投稿の下書き 月16本まで</li>
+          <li>問い合わせ・レビュー返信の下書き 月40件まで</li>
+          <li>改善チケット 月2件（翌月まで繰越可）</li>
+          <li>チャット相談 優先対応</li>
+          <li>月次棚卸しレポート（次の改善候補の提示つき）</li>
+          <li>3ヶ月ごとの業務棚卸し・見直し</li>
+        </ul>
+        <a class="cta" href="#contact">このプランで相談する</a>
+      </div>
+    </div>
+    <p class="plan-note">契約期間の縛りはありません。解約はいつでも可（終了の1ヶ月前までにお申し出ください）。<br>作った型・手順書・プロンプトは、解約後も御社でそのままお使いいただけます。</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>プランに含まれないもの</h2>
+    <p class="sec-lead">「何でもやります」にしない代わりに、範囲を先に明示します。</p>
+    <table class="excl">
+      <tr><th>対面・定例会議</th><td>行いません。やり取りはチャットとドキュメント（非同期）が基本です。必要な場合のみ、節目にオンライン面談を行います。</td></tr>
+      <tr><th>即日・即時対応</th><td>返信の目安はプランごとに仕様としてお伝えします。緊急対応は行いません。</td></tr>
+      <tr><th>大きなシステム開発</th><td>行いません。業務の型づくりと小さな自動化が対象です。</td></tr>
+      <tr><th>上限を超える作業</th><td>件数の上限を超える分は、追加チケット（固定価格）でお受けします。</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>ご利用の流れ</h2>
+    <p class="sec-lead">申し込みから運用開始まで、非同期で進みます。</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>相談・申し込み</h3><p>フォームまたはLINEからご連絡ください。お困りごとチェックリストで、どの業務から始めるべきか整理します。</p></div>
+      <div class="step"><span class="n">2</span><h3>初月：棚卸しと型づくり</h3><p>業務を棚卸しし、一番痛い業務を1件、型にします。定常業務の納品スケジュールもこの月に設計します。</p></div>
+      <div class="step"><span class="n">3</span><h3>2ヶ月目〜：運用</h3><p>定常アウトプットの納品と、改善チケットでの型の追加が毎月回ります。月次レポートで削減時間をお知らせします。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>よくある質問</h2>
+    <div class="faq">
+      <details><summary>パソコンが苦手でも大丈夫ですか</summary><p>大丈夫です。納品物は「確認して送るだけ」「数字がまとまったレポート」の形でお渡しします。ツールの登録や初期設定から必要な場合は、初月の棚卸しの中で一緒に整理します。</p></details>
+      <details><summary>契約期間の縛りはありますか</summary><p>ありません。解約はいつでも可能で、終了の1ヶ月前までにお申し出いただければ結構です。作った型・手順書は解約後も御社の資産として残ります。</p></details>
+      <details><summary>情報の取り扱いはどうなっていますか</summary><p>業務でお預かりする情報は、納品と保守の目的以外に使いません。ツール類のアカウントは御社名義でご用意いただく形を基本とし、パスワードをお預かりしません。</p></details>
+      <details><summary>どんな業種が向いていますか</summary><p>飲食・小売・理美容などの店舗業、建設・工務店、不動産管理、士業事務所など、定型の事務と発信が多い小規模事業者さまを想定しています。</p></details>
+      <details><summary>領収書・インボイスには対応していますか</summary><p>はい、対応しています。お支払い方法とあわせて、申し込み時にご案内します。</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>運営者について</h2>
+    <div class="profile">
+      <p><strong>システム開発と業務自動化の実務経験を持つ運営者が、型の設計と納品物の最終チェックを担当します。</strong>現在は運営者が直接担当し、納品の型と手順書が整った業務から、研修を受けたスタッフへ順次移行していく体制を取っています。公開の場では顔出しをしていませんが、ご契約の事業者さまにはプロフィールと実績を個別に開示します。</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="contact">
+  <div class="wrap final-cta">
+    <h2>まずは相談から</h2>
+    <p class="sec-lead">「うちの業務でも使えるのか分からない」という段階で大丈夫です。<br>お困りごとを送っていただければ、どの業務から始めるのがよいかをお返しします。</p>
+    <!-- TODO: LINE公式アカウントのURLに差し替える -->
+    <a class="cta" href="#">LINEで相談する（準備中）</a>
+    <p class="note" style="margin-top:14px; font-size:13px; color:var(--muted);">※窓口は順次開設中です。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">AX実務サポート（仮称）｜お問い合わせは上記の窓口からお願いします。</div>
+</footer>
+
+</body>
+</html>
