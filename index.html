@@ -4,121 +4,197 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AX実務サポート｜小さな会社のためのAI業務サポート</title>
-<meta name="description" content="定型業務のアウトプット納品と、月に決まった件数の業務改善を、月額固定・非同期で。小さな会社のためのAI業務サポート。">
+<meta name="description" content="定型業務のアウトプット納品と、月に決まった件数の業務改善を、月額固定・非同期で。小さな会社のためのAI実務サポート。">
 <style>
   *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
   body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
        color:#f5f5f7; background:#000; line-height:1.7; font-size:17px;
-       -webkit-font-smoothing:antialiased; letter-spacing:.01em;}
+       -webkit-font-smoothing:antialiased; letter-spacing:.01em; padding-top:48px;}
   .wrap{max-width:720px; margin:0 auto; padding:0 24px;}
+  .wrap-wide{max-width:1024px; margin:0 auto; padding:0 24px;}
   a{color:#2997ff; text-decoration:none;}
   a:hover{text-decoration:underline;}
-  .hero{padding:130px 0 110px; text-align:center;}
-  .hero h1{font-size:56px; font-weight:700; line-height:1.25; letter-spacing:-.01em; margin-bottom:26px;}
-  .hero p{font-size:21px; color:#a1a1a6; line-height:1.6; max-width:560px; margin:0 auto 34px;}
+  section{scroll-margin-top:60px;}
+
+  /* global nav (apple.com style) */
+  .gnav{position:fixed; top:0; left:0; right:0; height:48px; z-index:100;
+    background:rgba(22,22,23,.8); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px);}
+  .gnav-in{max-width:1024px; margin:0 auto; padding:0 24px; height:48px;
+    display:flex; align-items:center; justify-content:space-between;}
+  .gnav .logo{color:#f5f5f7; font-size:14px; font-weight:600; letter-spacing:.02em;}
+  .gnav .logo:hover{text-decoration:none;}
+  .gnav nav{display:flex; gap:28px; align-items:center;}
+  .gnav nav a{color:#f5f5f7; opacity:.85; font-size:12px;}
+  .gnav nav a:hover{opacity:1; text-decoration:none;}
+  .gnav .pill{background:#0071e3; color:#fff; opacity:1; font-size:12px; padding:5px 12px; border-radius:980px;}
+  .gnav .pill:hover{background:#0077ed;}
+
+  /* tiles */
+  .tile{padding:100px 0; margin-top:12px; text-align:center;}
+  .tile.dark{background:#161617;}
+  .tile h2{font-size:44px; font-weight:700; line-height:1.25; letter-spacing:-.01em; margin-bottom:12px;}
+  .tile .sub{font-size:20px; color:#a1a1a6; line-height:1.55; max-width:600px; margin:0 auto;}
+  .tile .links{margin-top:22px; display:flex; gap:36px; justify-content:center; flex-wrap:wrap;}
+  .tile .links a{font-size:19px;}
+  .eyebrow{color:#f56300; font-size:15px; font-weight:600; margin-bottom:10px;}
+
+  /* hero */
+  .hero{padding:110px 0 100px;}
+  .hero h1{font-size:60px; font-weight:700; line-height:1.22; letter-spacing:-.015em; margin-bottom:24px;
+    background:linear-gradient(180deg,#ffffff 30%,#a1a1a6); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+  .hero .sub{font-size:22px;}
+  .hero .fine{margin-top:30px; font-size:13px; color:#86868b;}
   .btn{display:inline-block; background:#0071e3; color:#fff; font-size:17px; padding:12px 28px; border-radius:980px;}
   .btn:hover{text-decoration:none; background:#0077ed;}
-  .hero .fine{margin-top:26px; font-size:13px; color:#86868b;}
-  .statement{background:#161617; padding:100px 0;}
-  .statement p{font-size:32px; font-weight:600; line-height:1.5; letter-spacing:0;}
+
+  /* statement */
+  .statement p{font-size:34px; font-weight:600; line-height:1.5; text-align:left;}
   .statement p span{color:#6e6e73;}
-  section{padding:100px 0;}
-  section.grey{background:#161617;}
-  h2{font-size:40px; font-weight:700; line-height:1.3; margin-bottom:14px;}
-  .lead{font-size:19px; color:#a1a1a6; margin-bottom:56px;}
-  .row{padding:30px 0; border-top:1px solid #333336;}
+
+  /* service grid */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:56px; text-align:left;}
+  .cell{background:#161617; border-radius:18px; padding:38px 34px;}
+  .tile.dark .cell{background:#000;}
+  .cell h3{font-size:21px; font-weight:600; margin-bottom:8px;}
+  .cell p{font-size:15px; color:#a1a1a6;}
+
+  /* rows */
+  .rows{margin-top:48px; text-align:left;}
+  .row{padding:28px 0; border-top:1px solid #333336;}
   .row:last-child{border-bottom:1px solid #333336;}
   .row h3{font-size:21px; font-weight:600; margin-bottom:6px;}
   .row p{color:#a1a1a6; font-size:16px;}
-  .plans{display:grid; grid-template-columns:1fr 1fr; gap:64px;}
-  .plan h3{font-size:17px; font-weight:600; color:#a1a1a6;}
-  .plan .price{font-size:44px; font-weight:700; margin:10px 0 4px;}
-  .plan .price small{font-size:15px; font-weight:400; color:#a1a1a6;}
-  .plan .who{font-size:15px; color:#a1a1a6; padding-bottom:22px; margin-bottom:22px; border-bottom:1px solid #333336;}
-  .plan ul{list-style:none;}
-  .plan li{font-size:15px; padding:9px 0; border-bottom:1px solid #262628; color:#f5f5f7;}
-  .plan li:last-child{border-bottom:none;}
-  .plan-note{margin-top:44px; font-size:14px; color:#86868b; text-align:center;}
-  .plain{list-style:none;}
+
+  /* case */
+  .case-title{font-size:26px; font-weight:600; margin:44px 0 8px;}
+  .diagram{margin:20px 0 8px;}
+  .diagram svg{width:100%; height:auto; display:block;}
+
+  /* plans */
+  .plans{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:56px; text-align:left;}
+  .plan-card{background:#161617; border-radius:18px; padding:42px 38px;}
+  .tile.dark .plan-card{background:#000;}
+  .plan-card h3{font-size:16px; font-weight:600; color:#a1a1a6;}
+  .plan-card .price{font-size:46px; font-weight:700; margin:12px 0 4px;}
+  .plan-card .price small{font-size:15px; font-weight:400; color:#a1a1a6;}
+  .plan-card .who{font-size:15px; color:#a1a1a6; padding-bottom:22px; margin-bottom:10px; border-bottom:1px solid #333336;}
+  .plan-card ul{list-style:none;}
+  .plan-card li{font-size:15px; padding:9px 0; border-bottom:1px solid #262628;}
+  .plan-card li:last-child{border-bottom:none;}
+  .plan-note{margin-top:36px; font-size:14px; color:#86868b;}
+
+  /* plain list */
+  .plain{list-style:none; margin-top:48px; text-align:left;}
   .plain li{padding:18px 0; border-top:1px solid #333336; font-size:16px;}
   .plain li:last-child{border-bottom:1px solid #333336;}
   .plain li b{font-weight:600;}
   .plain li span{color:#a1a1a6;}
-  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:40px;}
+
+  /* steps */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin-top:56px; text-align:left;}
   .step .n{font-size:15px; color:#86868b; margin-bottom:8px;}
   .step h3{font-size:19px; font-weight:600; margin-bottom:6px;}
   .step p{font-size:15px; color:#a1a1a6;}
+
+  /* faq */
+  .faq{margin-top:48px; text-align:left;}
   details{border-top:1px solid #333336; padding:20px 0;}
   details:last-of-type{border-bottom:1px solid #333336;}
   summary{font-size:17px; font-weight:600; cursor:pointer; list-style:none;}
   summary::-webkit-details-marker{display:none;}
   details p{font-size:15px; color:#a1a1a6; margin-top:10px;}
-  .about p{font-size:17px; color:#a1a1a6;}
+
+  .about p{font-size:17px; color:#a1a1a6; text-align:left;}
   .about p b{color:#f5f5f7; font-weight:600;}
-  .diagram{margin:12px 0 48px;}
-  .diagram svg{width:100%; height:auto; display:block;}
-  .final{padding:110px 0; text-align:center;}
-  .final h2{font-size:40px; margin-bottom:16px;}
-  .final p{color:#a1a1a6; font-size:19px; margin-bottom:32px;}
-  .final .fine{margin-top:22px; font-size:13px; color:#86868b;}
-  footer{padding:34px 0 44px; border-top:1px solid #333336; text-align:center; font-size:12px; color:#86868b;}
-  @media (max-width:700px){
-    .hero{padding:90px 0 80px;}
-    .hero h1{font-size:38px;}
-    .hero p{font-size:18px;}
-    .statement p{font-size:24px;}
-    h2{font-size:30px;}
-    .plans{grid-template-columns:1fr; gap:56px;}
+  .tile .about-h{text-align:left;}
+
+  /* footer */
+  footer{background:#161617; margin-top:12px; padding:40px 0 34px; font-size:12px; color:#86868b;}
+  footer .notes p{padding:10px 0; border-bottom:1px solid #333336; line-height:1.6;}
+  footer .legal{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; padding-top:18px;}
+  footer .legal nav{display:flex; gap:10px; flex-wrap:wrap;}
+  footer .legal a{color:#a1a1a6;}
+  footer .legal .sep{color:#424245;}
+
+  @media (max-width:734px){
+    .tile{padding:72px 0;}
+    .tile h2{font-size:32px;}
+    .tile .sub{font-size:18px;}
+    .hero h1{font-size:40px;}
+    .hero .sub{font-size:19px;}
+    .statement p{font-size:25px;}
+    .grid{grid-template-columns:1fr;}
+    .plans{grid-template-columns:1fr;}
     .steps{grid-template-columns:1fr; gap:28px;}
-    section{padding:72px 0;}
+    .gnav nav a:not(.pill){display:none;}
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <h1>小さな会社の、<br>もう一人の実務担当。</h1>
-    <p>定型業務のアウトプットと、月に決まった件数の業務改善を、月額固定でお届けします。</p>
-    <a class="btn" href="#contact">相談する</a>
-    <p class="fine">非同期・リモート完結　／　契約期間の縛りなし</p>
+<header class="gnav">
+  <div class="gnav-in">
+    <a class="logo" href="#">AX実務サポート</a>
+    <nav>
+      <a href="#service">サービス</a>
+      <a href="#case">業務改善の例</a>
+      <a href="#plans">料金</a>
+      <a href="#faq">よくある質問</a>
+      <a class="pill" href="#contact">相談する</a>
+    </nav>
   </div>
 </header>
 
-<div class="statement">
+<section class="tile hero" style="margin-top:0;">
+  <div class="wrap">
+    <p class="eyebrow">現役メーカー勤務のITエンジニアによるAX</p>
+    <h1>小さな会社の、<br>もう一人の実務担当。</h1>
+    <p class="sub">定型業務のアウトプットと、月に決まった件数の業務改善を、月額固定でお届けします。</p>
+    <div class="links">
+      <a href="#contact">相談する ›</a>
+      <a href="#plans">料金を見る ›</a>
+    </div>
+    <p class="fine">非同期・リモート完結　／　契約期間の縛りなし</p>
+  </div>
+</section>
+
+<section class="tile dark statement">
   <div class="wrap">
     <p>見積の集計。SNSの投稿。問い合わせへの返信。<span>本来の仕事ではないはずの仕事が、夜に溢れていませんか。</span></p>
   </div>
-</div>
+</section>
 
-<section>
-  <div class="wrap">
+<section class="tile" id="service">
+  <div class="wrap-wide">
     <h2>サービス</h2>
-    <p class="lead">毎月、4つの形で価値をお届けします。</p>
-    <div class="row">
-      <h3>定常アウトプット</h3>
-      <p>週次集計レポート、SNS・Googleマップ投稿の下書き、問い合わせ・レビュー返信の下書き。毎週・毎月必ず要るものを、人が最終チェックして納品します。</p>
-    </div>
-    <div class="row">
-      <h3>改善チケット</h3>
-      <p>小さな自動化や「業務の型」づくりを、月に決まった件数ずつ。未使用分は翌月まで繰り越せます。</p>
-    </div>
-    <div class="row">
-      <h3>チャット相談</h3>
-      <p>業務で詰まったときに聞ける窓口。一次受けはAIが即答し、判断が要るものは担当がまとめてお答えします。</p>
-    </div>
-    <div class="row">
-      <h3>型・プロンプトの保守</h3>
-      <p>AIツールの仕様が変わったら、作った型を追従させます。作って終わりにしません。</p>
+    <p class="sub">毎月、4つの形で価値をお届けします。</p>
+    <div class="grid">
+      <div class="cell">
+        <h3>定常アウトプット</h3>
+        <p>週次集計レポート、SNS・Googleマップ投稿の下書き、問い合わせ・レビュー返信の下書き。毎週・毎月必ず要るものを、人が最終チェックして納品します。</p>
+      </div>
+      <div class="cell">
+        <h3>改善チケット</h3>
+        <p>小さな自動化や「業務の型」づくりを、月に決まった件数ずつ。未使用分は翌月まで繰り越せます。</p>
+      </div>
+      <div class="cell">
+        <h3>チャット相談</h3>
+        <p>業務で詰まったときに聞ける窓口。一次受けはAIが即答し、判断が要るものは担当がまとめてお答えします。</p>
+      </div>
+      <div class="cell">
+        <h3>型・プロンプトの保守</h3>
+        <p>AIツールの仕様が変わったら、作った型を追従させます。作って終わりにしません。</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="grey">
+<section class="tile dark" id="case">
   <div class="wrap">
     <h2>業務改善の例</h2>
-    <p class="lead">改善チケットで作るものの例です。不動産会社のケース。</p>
-    <h3 style="font-size:24px; font-weight:600; margin-bottom:10px;">マイソクのデータベース化と、発信への連携</h3>
+    <p class="sub">改善チケットで作るものの例です。不動産会社のケース。</p>
+    <h3 class="case-title">マイソクのデータベース化と、発信への連携</h3>
     <div class="diagram">
       <svg viewBox="0 0 720 320" role="img" aria-label="マイソクをデータベース化し、内覧資料・ブログ・SNSへ連携する仕組みの図">
         <defs>
@@ -130,19 +206,24 @@
           <rect x="8" y="120" width="150" height="80" rx="12" fill="#1d1d1f" stroke="#424245"></rect>
           <text x="83" y="156" text-anchor="middle" font-size="16" font-weight="600" fill="#f5f5f7">マイソク</text>
           <text x="83" y="180" text-anchor="middle" font-size="12" fill="#a1a1a6">紙・PDFの物件資料</text>
+
           <rect x="278" y="110" width="170" height="100" rx="12" fill="#1d1d1f" stroke="#424245"></rect>
           <text x="363" y="148" text-anchor="middle" font-size="16" font-weight="600" fill="#f5f5f7">物件データベース</text>
           <text x="363" y="172" text-anchor="middle" font-size="12" fill="#a1a1a6">AIが読み取り・構造化</text>
           <text x="363" y="192" text-anchor="middle" font-size="12" fill="#a1a1a6">人が確認して蓄積</text>
+
           <rect x="542" y="16" width="170" height="72" rx="12" fill="#1d1d1f" stroke="#424245"></rect>
           <text x="627" y="48" text-anchor="middle" font-size="15" font-weight="600" fill="#f5f5f7">内覧用資料</text>
           <text x="627" y="70" text-anchor="middle" font-size="12" fill="#a1a1a6">お客様への提示資料を生成</text>
+
           <rect x="542" y="124" width="170" height="72" rx="12" fill="#1d1d1f" stroke="#424245"></rect>
           <text x="627" y="156" text-anchor="middle" font-size="15" font-weight="600" fill="#f5f5f7">ブログ</text>
           <text x="627" y="178" text-anchor="middle" font-size="12" fill="#a1a1a6">記事の下書きを生成</text>
+
           <rect x="542" y="232" width="170" height="72" rx="12" fill="#1d1d1f" stroke="#424245"></rect>
           <text x="627" y="264" text-anchor="middle" font-size="15" font-weight="600" fill="#f5f5f7">SNS</text>
           <text x="627" y="286" text-anchor="middle" font-size="12" fill="#a1a1a6">投稿の下書きを生成</text>
+
           <line x1="158" y1="160" x2="270" y2="160" stroke="#86868b" stroke-width="1.5" marker-end="url(#arr)"></line>
           <path d="M448,150 C 500,150 495,52 534,52" fill="none" stroke="#86868b" stroke-width="1.5" marker-end="url(#arr)"></path>
           <line x1="448" y1="160" x2="534" y2="160" stroke="#86868b" stroke-width="1.5" marker-end="url(#arr)"></line>
@@ -150,27 +231,29 @@
         </g>
       </svg>
     </div>
-    <div class="row">
-      <h3>課題</h3>
-      <p>物件資料（マイソク）が紙とPDFに散らばり、探すたびに時間がかかる。内覧のたびに資料を作り直し、ブログやSNSの更新は止まりがち。</p>
-    </div>
-    <div class="row">
-      <h3>作ったもの</h3>
-      <p>マイソクを読み取って物件データベースに蓄積し、そこから内覧用のお客様資料、ブログ記事の下書き、SNS投稿の下書きを生成する仕組み。</p>
-    </div>
-    <div class="row">
-      <h3>変わること</h3>
-      <p>物件情報は一度入れたら使い回せる。資料の作り直しがなくなり、発信の下書きは自動で用意されるので、確認して出すだけになります。</p>
+    <div class="rows">
+      <div class="row">
+        <h3>課題</h3>
+        <p>物件資料（マイソク）が紙とPDFに散らばり、探すたびに時間がかかる。内覧のたびに資料を作り直し、ブログやSNSの更新は止まりがち。</p>
+      </div>
+      <div class="row">
+        <h3>作ったもの</h3>
+        <p>マイソクを読み取って物件データベースに蓄積し、そこから内覧用のお客様資料、ブログ記事の下書き、SNS投稿の下書きを生成する仕組み。</p>
+      </div>
+      <div class="row">
+        <h3>変わること</h3>
+        <p>物件情報は一度入れたら使い回せる。資料の作り直しがなくなり、発信の下書きは自動で用意されるので、確認して出すだけになります。</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="plans">
-  <div class="wrap">
+<section class="tile" id="plans">
+  <div class="wrap-wide">
     <h2>料金</h2>
-    <p class="lead">初月は、業務の棚卸しと最初の型づくりを含みます。</p>
+    <p class="sub">初月は、業務の棚卸しと最初の型づくりを含みます。</p>
     <div class="plans">
-      <div class="plan">
+      <div class="plan-card">
         <h3>ライト</h3>
         <div class="price">¥50,000<small>／月（税別）</small></div>
         <p class="who">店舗・従業員10名未満の事業者さまに</p>
@@ -184,7 +267,8 @@
           <li>月次レポート（削減できた作業時間の見える化）</li>
         </ul>
       </div>
-      <div class="plan">
+      <div class="plan-card">
+        <p class="eyebrow">おすすめ</p>
         <h3>スタンダード</h3>
         <div class="price">¥100,000<small>／月（税別）</small></div>
         <p class="who">従業員10〜50名規模の事業者さまに</p>
@@ -202,11 +286,10 @@
     <p class="plan-note">解約はいつでも可（終了の1ヶ月前までにお申し出ください）。作った型・手順書・プロンプトは、解約後も御社でお使いいただけます。</p>
   </div>
 </section>
-
-<section class="grey">
+<section class="tile dark">
   <div class="wrap">
     <h2>含まれないもの</h2>
-    <p class="lead">範囲を、先に明示します。</p>
+    <p class="sub">範囲を、先に明示します。</p>
     <ul class="plain">
       <li><b>対面・定例会議</b>　<span>やり取りはチャットとドキュメントが基本です。面談が必要な場合は、朝または夜の時間帯にオンラインで行います。</span></li>
       <li><b>即日・即時対応</b>　<span>返信の目安はプランごとに仕様としてお伝えします。緊急対応は行いません。</span></li>
@@ -216,10 +299,10 @@
   </div>
 </section>
 
-<section>
+<section class="tile">
   <div class="wrap">
     <h2>流れ</h2>
-    <p class="lead">申し込みから運用開始まで、非同期で進みます。</p>
+    <p class="sub">申し込みから運用開始まで、非同期で進みます。</p>
     <div class="steps">
       <div class="step"><div class="n">01</div><h3>相談</h3><p>お困りごとをお聞きし、どの業務から始めるべきか整理します。</p></div>
       <div class="step"><div class="n">02</div><h3>初月</h3><p>業務を棚卸しし、一番痛い業務を1件、型にします。定常業務の納品スケジュールも設計します。</p></div>
@@ -227,11 +310,10 @@
     </div>
   </div>
 </section>
-
-<section class="grey">
+<section class="tile dark" id="faq">
   <div class="wrap">
     <h2>よくある質問</h2>
-    <div style="margin-top:40px;">
+    <div class="faq">
       <details><summary>パソコンが苦手でも大丈夫ですか</summary><p>大丈夫です。納品物は「確認して送るだけ」「数字がまとまったレポート」の形でお渡しします。ツールの登録や初期設定から必要な場合は、初月の棚卸しの中で整理します。</p></details>
       <details><summary>契約期間の縛りはありますか</summary><p>ありません。解約はいつでも可能で、作った型・手順書は解約後も御社の資産として残ります。</p></details>
       <details><summary>情報の取り扱いはどうなっていますか</summary><p>お預かりする情報は、納品と保守の目的以外に使いません。ツールのアカウントは御社名義でご用意いただく形を基本とし、パスワードはお預かりしません。</p></details>
@@ -241,25 +323,42 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap about">
-    <h2>運営者について</h2>
-    <p style="margin-top:14px;"><b>システム開発と業務自動化の実務経験を持つ運営者が、型の設計と納品物の最終チェックを担当します。</b>現在は運営者が直接担当し、型と手順書が整った業務から、研修を受けたスタッフへ順次移行する体制を取っています。公開の場では顔出しをしていませんが、ご契約の事業者さまにはプロフィールと実績を個別に開示します。</p>
+<section class="tile">
+  <div class="wrap">
+    <h2 class="about-h">運営者について</h2>
+    <div class="about">
+      <p><b>現役メーカー勤務のITエンジニアが、型の設計と納品物の最終チェックを担当します。</b>メーカーの現場で日々、システム開発と業務改善に携わっています。机上の提案ではなく、実際に回る仕組みを作ります。現在は運営者が直接担当し、型と手順書が整った業務から、研修を受けたスタッフへ順次移行する体制を取っています。公開の場では顔出しをしていませんが、ご契約の事業者さまにはプロフィールと実績を個別に開示します。</p>
+    </div>
   </div>
 </section>
 
-<div class="final" id="contact">
+<section class="tile dark" id="contact">
   <div class="wrap">
     <h2>まずは相談から。</h2>
-    <p>「うちの業務でも使えるのか分からない」という段階で大丈夫です。</p>
-    <!-- TODO: LINE公式アカウントのURLに差し替える -->
-    <a class="btn" href="#">LINEで相談する（準備中）</a>
-    <p class="fine">窓口は順次開設中です。</p>
+    <p class="sub">「うちの業務でも使えるのか分からない」という段階で大丈夫です。</p>
+    <div class="links">
+      <!-- TODO: LINE公式アカウントのURLに差し替える -->
+      <a href="#">LINEで相談する（準備中） ›</a>
+    </div>
   </div>
-</div>
+</section>
 
 <footer>
-  <div class="wrap">AX実務サポート（仮称）</div>
+  <div class="wrap-wide">
+    <div class="notes">
+      <p>本サービスは、定型業務のアウトプット納品と小さな業務改善を月額固定で提供するものです。大きなシステム開発、即日・即時対応は対象外です。面談が必要な場合は、朝または夜の時間帯にオンラインで行います。</p>
+      <p>表示価格はすべて税別です。作った型・手順書・プロンプトは、解約後もお客様の資産としてお使いいただけます。</p>
+    </div>
+    <div class="legal">
+      <span>Copyright © 2026 AX実務サポート（仮称）. All rights reserved.</span>
+      <nav>
+        <a href="#service">サービス</a><span class="sep">|</span>
+        <a href="#case">業務改善の例</a><span class="sep">|</span>
+        <a href="#plans">料金</a><span class="sep">|</span>
+        <a href="#faq">よくある質問</a>
+      </nav>
+    </div>
+  </div>
 </footer>
 
 </body>
